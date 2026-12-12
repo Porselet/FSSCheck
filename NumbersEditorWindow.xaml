@@ -1,0 +1,37 @@
+﻿<Window x:Class="MashaExcel.NumbersEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MashaExcel"
+        mc:Ignorable="d"
+       Title="Список искомых номеров" Height="460" Width="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,8">
+            <TextBlock Text="Каждый номер с новой строки:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="📋 Вставить из буфера" Click="BtnPaste_Click" Padding="8,3" Margin="0,0,6,0"/>
+                <Button Content="Очистить" Click="BtnClear_Click" Padding="8,3"/>
+            </StackPanel>
+        </DockPanel>
+
+        <TextBox x:Name="TxtNumbers" Grid.Row="1" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto" Padding="6" FontFamily="Consolas" FontSize="13"
+                 TextChanged="TxtNumbers_TextChanged"/>
+
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock x:Name="TxtCount" VerticalAlignment="Center" Foreground="#4B5563" Text="Уникальных номеров: 0"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Применить" Click="BtnApply_Click" Padding="14,5" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                <Button Content="Отмена" IsCancel="True" Padding="12,5"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,125 @@
+﻿<Window x:Class="MashaExcel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MashaExcel"
+        mc:Ignorable="d"
+              Title="FSSCheck" Height="680" Width="1180"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя компактная панель -->
+        <Border x:Name="TopToolbar" Background="#F3F4F6" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,10">
+            <DockPanel LastChildFill="False">
+                <Button Content="📂 Открыть выгрузку" Click="BtnLoadExcel_Click" Padding="12,6" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                <Button Content="📋 Список ИНН" Click="BtnEditNumbers_Click" Padding="12,6" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                <Button x:Name="BtnExport" Content="💾 Экспорт в Excel" Click="BtnExport_Click" Padding="12,6" Margin="0,0,14,0" FontWeight="SemiBold" IsEnabled="False"/>
+
+                <TextBlock x:Name="TxtFileInfo" VerticalAlignment="Center" Foreground="#374151" FontWeight="Medium"/>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Border Background="#E0E7FF" BorderBrush="#818CF8" BorderThickness="1"
+                            CornerRadius="3" Padding="8,4" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtActiveFiltersBadge" Text="Фильтров: 0" Foreground="#1E1B4B" FontWeight="SemiBold"/>
+                    </Border>
+                    <Button Content="⚙ Настройки" Click="BtnSettings_Click" Padding="12,6" FontWeight="SemiBold"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Основная рабочая область -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" MinWidth="200"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель: Список номеров -->
+            <Border Grid.Column="0" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBox x:Name="TxtSearchNumber" Padding="6,4" Margin="0,0,0,6"
+                             ToolTip="Быстрый фильтр по списку номеров" TextChanged="TxtSearchNumber_TextChanged"/>
+
+                    <ListBox x:Name="LstNumbers" Grid.Row="1" BorderThickness="0"
+                             SelectionChanged="LstNumbers_SelectionChanged" HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="2,3">
+                                    <Border DockPanel.Dock="Right" CornerRadius="10" Padding="7,1" Margin="6,0,0,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#DBEAFE"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasMatches}" Value="False">
+                                                        <Setter Property="Background" Value="#FEE2E2"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding BadgeText}" FontSize="11" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="#1E40AF"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasMatches}" Value="False">
+                                                            <Setter Property="Foreground" Value="#991B1B"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+
+                                    <TextBlock Text="{Binding Number}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#111827"/>
+                                                <Setter Property="FontWeight" Value="Medium"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasMatches}" Value="False">
+                                                        <Setter Property="Foreground" Value="#9CA3AF"/>
+                                                        <Setter Property="FontWeight" Value="Normal"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- Разделитель -->
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+            <!-- Правая панель: Данные Excel по выбранному номеру -->
+            <Border Grid.Column="2" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4">
+                <DataGrid x:Name="GridDetails" AutoGenerateColumns="True" IsReadOnly="True" CanUserAddRows="False"
+                          BorderThickness="0" AlternatingRowBackground="#F9FAFB"
+                          AutoGeneratingColumn="GridDetails_AutoGeneratingColumn"/>
+            </Border>
+        </Grid>
+
+        <!-- Подвал с прогресс-баром -->
+        <DockPanel Grid.Row="2" Margin="0,8,0,0">
+            <ProgressBar x:Name="LoadProgress" DockPanel.Dock="Right" Width="220" Height="16"
+                         IsIndeterminate="True" Visibility="Collapsed" Margin="12,0,0,0"/>
+            <TextBlock x:Name="TxtStatus" Foreground="#4B5563" VerticalAlignment="Center"
+                       Text="Откройте файл выгрузки и задайте список номеров."/>
+        </DockPanel>
+    </Grid>
+</Window>

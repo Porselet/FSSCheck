@@ -1,0 +1,100 @@
+﻿<Window x:Class="MashaExcel.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MashaExcel"
+        mc:Ignorable="d"
+        Title="Настройки поиска и фильтров" Height="520" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Блок 1: Настройка ключевого столбца -->
+        <GroupBox Header="1. Поиск номеров в выгрузке" Padding="10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Столбец с номером:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                <ComboBox x:Name="CmbKeyColumn" Grid.Column="1" IsEditable="True" VerticalContentAlignment="Center" Padding="4,3"/>
+
+                <CheckBox x:Name="ChkExactMatch" Grid.Column="2" Content="Только точное совпадение (иначе — поиск подстроки)"
+                          VerticalAlignment="Center" Margin="16,0,0,0"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Блок 2: Глобальные фильтры -->
+        <GroupBox Grid.Row="1" Header="2. Глобальные фильтры (применяются ко всем номерам)" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Строка добавления правила -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox x:Name="CmbFilterColumn" Width="190" IsEditable="True" VerticalContentAlignment="Center" Margin="0,0,6,0" ToolTip="Столбец для фильтрации"/>
+
+                    <ComboBox x:Name="CmbOperator" Width="115" VerticalContentAlignment="Center" Margin="0,0,6,0" SelectedIndex="0">
+                        <ComboBoxItem Content="="/>
+                        <ComboBoxItem Content="!="/>
+                        <ComboBoxItem Content="содержит"/>
+                        <ComboBoxItem Content="не содержит"/>
+                        <ComboBoxItem Content="&gt;"/>
+                        <ComboBoxItem Content="&lt;"/>
+                        <ComboBoxItem Content="&gt;="/>
+                        <ComboBoxItem Content="&lt;="/>
+                    </ComboBox>
+
+                    <TextBox x:Name="TxtFilterValue" Width="210" VerticalContentAlignment="Center" Padding="4,3" Margin="0,0,8,0"
+                             ToolTip="Значение, число или дата (01.05.2026)" KeyDown="TxtFilterValue_KeyDown"/>
+
+                    <Button Content="+ Добавить" Click="BtnAddFilter_Click" Padding="12,4" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- Логика связки -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Объединять условия по логике:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CmbLogic" Width="190" VerticalContentAlignment="Center" SelectedIndex="0">
+                        <ComboBoxItem Content="И (выполняются все)"/>
+                        <ComboBoxItem Content="ИЛИ (хотя бы одно)"/>
+                    </ComboBox>
+                    <Button Content="Очистить все фильтры" Click="BtnClearFilters_Click" Margin="16,0,0,0" Padding="10,3"/>
+                </StackPanel>
+
+                <!-- Список активных фильтров -->
+                <Border Grid.Row="2" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Background="#F9FAFB" Padding="6">
+                    <ListBox x:Name="LstFilters" BorderThickness="0" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#E0E7FF" BorderBrush="#818CF8" BorderThickness="1" CornerRadius="3" Padding="8,4" Margin="0,2">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding DisplayText}" VerticalAlignment="Center" Foreground="#1E1B4B" FontWeight="Medium"/>
+                                        <Button Content="✕" Tag="{Binding}" Click="BtnRemoveFilter_Click"
+                                                Margin="10,0,0,0" Padding="4,0" Background="Transparent" BorderThickness="0"
+                                                Foreground="#DC2626" FontWeight="Bold" Cursor="Hand"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </Grid>
+        </GroupBox>
+
+        <!-- Кнопки сохранения -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Сохранить и применить" Click="BtnSave_Click" Padding="16,6" FontWeight="SemiBold" Margin="0,0,8,0" IsDefault="True"/>
+            <Button Content="Отмена" IsCancel="True" Padding="14,6"/>
+        </StackPanel>
+    </Grid>
+</Window>
