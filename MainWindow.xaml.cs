@@ -1,8 +1,9 @@
-﻿using System.Data;
+﻿using FSSCheck;
+using Microsoft.Win32;
+using System.Data;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using Microsoft.Win32;
 
 namespace MashaExcel;
 
@@ -112,10 +113,16 @@ public partial class MainWindow : Window
 
     private void UpdateBadges()
     {
-        TxtActiveFiltersBadge.Text = _settings.Filters.Count == 0
+        string baseText = _settings.Filters.Count == 0
             ? "Фильтры выкл."
             : $"Фильтров: {_settings.Filters.Count} ({(_settings.IsAndLogic ? "И" : "ИЛИ")})";
+
+        if (_settings.RemoveDuplicates && !string.IsNullOrEmpty(_settings.DeduplicateColumn))
+            baseText += $" | Уник: [{_settings.DeduplicateColumn}]";
+
+        TxtActiveFiltersBadge.Text = baseText;
     }
+
 
     private void RebuildNumberNodes()
     {
@@ -199,7 +206,7 @@ public partial class MainWindow : Window
         var dialog = new SaveFileDialog
         {
             Filter = "Excel файл (*.xlsx)|*.xlsx",
-            FileName = _exportService.BuildDefaultFileName(node.Number, _settings.Filters),
+            FileName = _exportService.BuildDefaultFileName(node.Number, _settings),
             DefaultExt = ".xlsx",
             Title = "Сохранить таблицу в Excel"
         };
@@ -217,4 +224,12 @@ public partial class MainWindow : Window
             MessageBox.Show($"Ошибка при сохранении Excel:\n{ex.Message}", "Ошибка экспорта", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
+
+
+    private void BtnHelp_Click(object sender, RoutedEventArgs e)
+    {
+        var help = new HelpWindow { Owner = this };
+        help.ShowDialog();
+    }
+
 }

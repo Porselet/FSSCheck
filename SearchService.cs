@@ -23,14 +23,59 @@ public class SearchService
 
     public List<ExcelRow> ApplyGlobalFilters(List<ExcelRow> rows, AppSettings settings)
     {
-        if (settings.Filters.Count == 0)
-            return rows;
+        IEnumerable<ExcelRow> result = rows;
 
-        return rows
-            .Where(row => settings.IsAndLogic
+        // 1. Фильтрация по правилам
+        if (settings.Filters.Count > 0)
+        {
+            result = result.Where(row => settings.IsAndLogic
                 ? settings.Filters.All(f => f.IsMatch(row))
-                : settings.Filters.Any(f => f.IsMatch(row)))
-            .ToList();
+                : settings.Filters.Any(f => f.IsMatch(row)));
+        }
+
+        var list = result.ToList();
+
+        // 2. Удаление дубликатов по выбранному столбцу
+        if (settings.RemoveDuplicates && !string.IsNullOrEmpty(settings.DeduplicateColumn))
+        {
+            list = Deduplicate(list, settings.DeduplicateColumn, settings.KeepFirstDuplicate);
+        }
+
+        return list;
+    }
+
+    private static List<ExcelRow> Deduplicate(List<ExcelRow> rows, string column, bool keepFirst)
+    {
+        if (keepFirst)
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var unique = new List<ExcelRow>(rows.Count);
+
+            foreach (var row in rows)
+            {
+                string key = row[column].Trim();
+                if (seen.Add(key))
+                    unique.Add(row);
+            }
+
+            return unique;
+        }
+        else
+        {
+            // Проходим с конца, чтобы оставить последние вхождения, затем восстанавливаем исходный порядок
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var uniqueReversed = new List<ExcelRow>(rows.Count);
+
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                string key = rows[i][column].Trim();
+                if (seen.Add(key))
+                    uniqueReversed.Add(rows[i]);
+            }
+
+            uniqueReversed.Reverse();
+            return uniqueReversed;
+        }
     }
 
     public List<NumberNode> BuildNodes(ExcelTable? table, AppSettings settings)

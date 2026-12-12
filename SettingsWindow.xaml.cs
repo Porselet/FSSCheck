@@ -29,12 +29,28 @@ public partial class SettingsWindow : Window
         {
             CmbKeyColumn.ItemsSource = availableHeaders;
             CmbFilterColumn.ItemsSource = availableHeaders;
+            CmbDeduplicateColumn.ItemsSource = availableHeaders;
             CmbFilterColumn.SelectedIndex = 0;
         }
 
         CmbKeyColumn.Text = _settings.KeyColumn;
         ChkExactMatch.IsChecked = _settings.ExactNumberMatch;
         CmbLogic.SelectedIndex = _settings.IsAndLogic ? 0 : 1;
+
+        ChkRemoveDuplicates.IsChecked = _settings.RemoveDuplicates;
+        CmbDeduplicateColumn.Text = _settings.DeduplicateColumn;
+        CmbKeepMode.SelectedIndex = _settings.KeepFirstDuplicate ? 0 : 1;
+        UpdateDeduplicateControlsState();
+    }
+
+    private void ChkRemoveDuplicates_Changed(object sender, RoutedEventArgs e) =>
+        UpdateDeduplicateControlsState();
+
+    private void UpdateDeduplicateControlsState()
+    {
+        bool enabled = ChkRemoveDuplicates.IsChecked == true;
+        CmbDeduplicateColumn.IsEnabled = enabled;
+        CmbKeepMode.IsEnabled = enabled;
     }
 
     private void TxtFilterValue_KeyDown(object sender, KeyEventArgs e)
@@ -77,10 +93,23 @@ public partial class SettingsWindow : Window
 
     private void BtnSave_Click(object sender, RoutedEventArgs e)
     {
+        bool removeDupes = ChkRemoveDuplicates.IsChecked == true;
+        string dedupCol = CmbDeduplicateColumn.Text.Trim();
+
+        if (removeDupes && string.IsNullOrEmpty(dedupCol))
+        {
+            MessageBox.Show("Укажите столбец для удаления дубликатов.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
         _settings.KeyColumn = CmbKeyColumn.Text.Trim();
         _settings.ExactNumberMatch = ChkExactMatch.IsChecked == true;
         _settings.IsAndLogic = CmbLogic.SelectedIndex == 0;
         _settings.Filters = _workingFilters.ToList();
+
+        _settings.RemoveDuplicates = removeDupes;
+        _settings.DeduplicateColumn = dedupCol;
+        _settings.KeepFirstDuplicate = CmbKeepMode.SelectedIndex == 0;
 
         _settings.Save();
         DialogResult = true;

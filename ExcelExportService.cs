@@ -6,11 +6,11 @@ namespace MashaExcel;
 
 public class ExcelExportService
 {
-    public string BuildDefaultFileName(string number, List<FilterRule> filters)
+    public string BuildDefaultFileName(string number, AppSettings settings)
     {
         var parts = new List<string> { SanitizeFilePart(number) };
 
-        foreach (var f in filters)
+        foreach (var f in settings.Filters)
         {
             string opWord = f.Operator switch
             {
@@ -27,6 +27,11 @@ public class ExcelExportService
 
             string val = string.IsNullOrEmpty(f.Value) ? "пусто" : f.Value;
             parts.Add($"{SanitizeFilePart(f.Column)}_{opWord}_{SanitizeFilePart(val)}");
+        }
+
+        if (settings.RemoveDuplicates && !string.IsNullOrEmpty(settings.DeduplicateColumn))
+        {
+            parts.Add($"уник_{SanitizeFilePart(settings.DeduplicateColumn)}");
         }
 
         string combined = string.Join("_", parts.Where(p => !string.IsNullOrEmpty(p)));

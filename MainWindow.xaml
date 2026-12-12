@@ -29,6 +29,8 @@
                         <TextBlock x:Name="TxtActiveFiltersBadge" Text="Фильтров: 0" Foreground="#1E1B4B" FontWeight="SemiBold"/>
                     </Border>
                     <Button Content="⚙ Настройки" Click="BtnSettings_Click" Padding="12,6" FontWeight="SemiBold"/>
+                    <Button Content="❓ Справка" Click="BtnHelp_Click" Padding="10,6" FontWeight="SemiBold" ToolTip="Открыть краткую инструкцию"/>
+
                 </StackPanel>
             </DockPanel>
         </Border>

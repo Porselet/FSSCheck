@@ -1,0 +1,137 @@
+﻿<Window x:Class="FSSCheck.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FSSCheck"
+        mc:Ignorable="d"
+Title="Справка — FSSCheck" Height="560" Width="680"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Background="White">
+            <FlowDocumentScrollViewer VerticalScrollBarVisibility="Auto">
+                <FlowDocument FontFamily="Segoe UI" FontSize="14" PagePadding="18" LineHeight="21">
+
+                    <Paragraph FontSize="20" FontWeight="Bold" Foreground="#111827" Margin="0,0,0,12">
+                        FSSCheck — Краткая инструкция
+                    </Paragraph>
+
+                    <Paragraph FontSize="16" FontWeight="SemiBold" Foreground="#1E40AF" Margin="0,8,0,6">
+                        1. Быстрый старт
+                    </Paragraph>
+
+                    <List MarkerStyle="Decimal" Margin="0,0,0,12">
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Загрузите файл выгрузки:</Bold> нажмите кнопку
+                                <Bold>«📂 Открыть выгрузку»</Bold> и выберите файл
+                                <Run FontFamily="Consolas" Background="#F3F4F6">.xlsx</Run> или
+                                <Run FontFamily="Consolas" Background="#F3F4F6">.xlsm</Run> . При следующем запуске программа откроет его автоматически.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Настройте поиск и фильтры</Bold> (кнопка
+                                <Bold>«⚙ Настройки»</Bold> ):
+                            </Paragraph>
+                            <List MarkerStyle="Disc">
+                                <ListItem>
+                                    <Paragraph>
+                                        <Bold>Столбец с номером:</Bold> выберите столбец Excel, в котором искать номера, и режим (
+                                        <Italic>точное совпадение</Italic> или
+                                        <Italic>поиск подстроки</Italic> ).
+                                    </Paragraph>
+                                </ListItem>
+                                <ListItem>
+                                    <Paragraph>
+                                        <Bold>Глобальные фильтры:</Bold> при необходимости добавьте условия (
+                                        <Run FontFamily="Consolas">=</Run> ,
+                                        <Run FontFamily="Consolas">!=</Run> ,
+                                        <Run FontFamily="Consolas">содержит</Run> ,
+                                        <Run FontFamily="Consolas">&gt;</Run> ,
+                                        <Run FontFamily="Consolas">&lt;</Run> и др.) и выберите связку
+                                        <Bold>И</Bold> /
+                                        <Bold>ИЛИ</Bold> .
+                                    </Paragraph>
+                                </ListItem>
+                                <ListItem>
+                                    <Paragraph>
+                                        <Bold>Удаление дубликатов:</Bold> при необходимости включите схлопывание дублей по выбранному столбцу (оставить
+                                        <Italic>первую</Italic> или
+                                        <Italic>последнюю</Italic> строку).
+                                    </Paragraph>
+                                </ListItem>
+                                <ListItem>
+                                    <Paragraph>Нажмите
+                                        <Bold>«Сохранить и применить»</Bold> .
+                                    </Paragraph>
+                                </ListItem>
+                            </List>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Задайте список номеров</Bold> (кнопка
+                                <Bold>«📋 Список номеров»</Bold> ): вставьте скопированный из Excel столбец номеров (
+                                <Bold>«📋 Вставить из буфера»</Bold> или
+                                <Run FontFamily="Consolas">Ctrl+V</Run> ) — каждый номер с новой строки. Дубликаты удалятся автоматически. Нажмите
+                                <Bold>«Применить»</Bold> .
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph FontSize="16" FontWeight="SemiBold" Foreground="#1E40AF" Margin="0,8,0,6">
+                        2. Работа с результатами
+                    </Paragraph>
+
+                    <List MarkerStyle="Disc" Margin="0,0,0,12">
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Навигация слева:</Bold> кликайте по номерам в списке, чтобы увидеть относящиеся к ним строки справа.
+                            </Paragraph>
+                            <List MarkerStyle="Circle">
+                                <ListItem>
+                                    <Paragraph>Бейдж
+                                        <Run FontWeight="Bold" Foreground="#1E40AF">3</Run> — найдено 3 строки.
+                                    </Paragraph>
+                                </ListItem>
+                                <ListItem>
+                                    <Paragraph>Бейдж
+                                        <Run FontWeight="Bold" Foreground="#1E40AF">3 / 12</Run> — всего по номеру 12 строк, после фильтров и удаления дублей осталось 3.
+                                    </Paragraph>
+                                </ListItem>
+                                <ListItem>
+                                    <Paragraph>Поле поиска над списком позволяет быстро отфильтровать сами номера.</Paragraph>
+                                </ListItem>
+                            </List>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Сортировка:</Bold> кликните по заголовку любого столбца в таблице справа — даты сортируются по календарю, числа по величине.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Выгрузка в Excel:</Bold> нажмите
+                                <Bold>«💾 Экспорт в Excel»</Bold> , чтобы сохранить таблицу выбранного номера. Имя файла с номером и активными фильтрами подставится автоматически.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph Background="#F3F4F6" Padding="10" Foreground="#374151" FontSize="13">
+                        <Bold>Примечание:</Bold> все настройки, список номеров, фильтры и путь к файлу выгрузки сохраняются автоматически в файле
+                        <Run FontFamily="Consolas">settings.json</Run> рядом с программой. Если Excel-файл открыт в другой программе с блокировкой, закройте его перед загрузкой.
+                    </Paragraph>
+
+                </FlowDocument>
+            </FlowDocumentScrollViewer>
+        </Border>
+
+        <Button Grid.Row="1" Content="Понятно" IsCancel="True" IsDefault="True"
+                HorizontalAlignment="Right" Padding="18,6" Margin="0,10,0,0" FontWeight="SemiBold"/>
+    </Grid>
+</Window>

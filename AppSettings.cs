@@ -12,6 +12,11 @@ public class AppSettings
     public List<FilterRule> Filters { get; set; } = new();
     public List<string> SavedNumbers { get; set; } = new();
 
+    // Настройки дедупликации
+    public bool RemoveDuplicates { get; set; } = false;
+    public string DeduplicateColumn { get; set; } = string.Empty;
+    public bool KeepFirstDuplicate { get; set; } = true;
+
     private static string FilePath =>
         Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.json");
 
